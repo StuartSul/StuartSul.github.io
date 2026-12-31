@@ -1,3 +1,26 @@
+<!-- Profile Header -->
+<section class="about-section summary">
+    <!-- Profile Image -->
+    <img class="profile-photo" src="assets/images/profile.jpg" alt="my photo">
+    <div class="basic-info">
+        <!-- Name -->
+        <h1 class="name">
+            Stuart Sul
+        </h1>
+        <!-- Contact Info -->
+        <p class="contact">ssul (at) cs.stanford.edu</p>
+        <!-- External Links -->
+        <ul>
+            <li class="external-link"><a href="https://x.com/stuart_sul" target="_blank" aria-label="X"><span class="icon twitter"></span></a></li>
+            <li class="external-link"><a href="https://github.com/stuartsul" target="_blank" aria-label="GitHub"><span class="icon github"></span></a></li>
+            <li class="external-link"><a href="https://www.linkedin.com/in/stuartsul" target="_blank" aria-label="LinkedIn"><span class="icon linkedin"></span></a></li>
+        </ul>
+    </div>
+</section>
+<!-- About Content -->
+<section class="about-section body">
+    <div class="content">
+
 Hi 👋
 
 I'm a PhD student in Computer Science at **Stanford**, advised by the amazing [Chris Ré](https://cs.stanford.edu/~chrismre/) as part of [Hazy Research](https://hazyresearch.stanford.edu/) and the [Stanford AI Lab](https://ai.stanford.edu/). I'm also an ML researcher at [**Cursor**](https://www.cursor.com/home) (now acquired by SpaceX), where I am training Composer and Grok.
@@ -147,3 +170,6 @@ I am a guitarist, sound engineer, and composer with 2 albums released on major s
 ## U.S. Army
 
 I served as a Combat Medic in a U.S. Army cavalry unit from November 2017 to August 2019 (21 months). This was possible through the Korean Augmentation to the United States Army (KATUSA) program, which allowed me to fulfill South Korea's military service requirement while serving in the U.S. Army. -->
+
+</div>
+</section>

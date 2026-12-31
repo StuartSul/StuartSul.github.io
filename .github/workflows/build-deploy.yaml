@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - 'main'
+  pull_request:
+    branches:
+      - 'main'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,36 +16,41 @@ jobs:
   build-deploy:
     runs-on: ubuntu-latest
     concurrency: # disable parallel workflow runs
-      group: build-deploy
+      group: build-deploy-${{ github.ref }}
       cancel-in-progress: false
-    container:
-      image: ruby:2.7.4
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
 
       - name: Build site
-        id: image
         run: |
-          bundle install
-          bundle exec jekyll build
+          python -m pip install -r requirements.txt
+          python build.py
 
       - name: Checkout public branch
-        uses: actions/checkout@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v7
         with:
           ref: public
           path: public
           fetch-depth: 0
 
       - name: Copy build artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           find public -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -R _site/. public/
+          cp -R dist/. public/
 
       - name: Deploy site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%B)
           cd public

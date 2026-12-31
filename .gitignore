@@ -1,5 +1,5 @@
-_site
-.sass-cache
+dist
+dist.tmp
+.venv
+__pycache__
 .DS_Store
-_vendor
-*.sh

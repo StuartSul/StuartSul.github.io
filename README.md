@@ -4,33 +4,36 @@ Source code for `StuartSul.github.io` (`stuartsul.com`).
 
 ## Develop
 
-Simply use the Dockerfile provided as a dev environment.
-
-Build with the following command:
+First, do a one-time setup with Python 3.10+:
 
 ```bash
-docker build -t jekyll .
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Run the environment with the following command:
+Then run the following every time:
 
 ```bash
-docker run --rm -p 4000:4000 -p 35729:35729 --name jekyll -v "$PWD":/app jekyll
+source .venv/bin/activate
+python build.py --serve
 ```
 
-The website will be accessible at `0.0.0.0:4000`.
+Open http://localhost:4000 to preview the website.
+
+## Build
+
+```bash
+source .venv/bin/activate
+python build.py
+```
+
+Final artifact is at `dist/`.
 
 ## Deploy
 
-Run the following command:
-
 ```bash
-docker build -t jekyll .
-docker run --rm --name jekyll -v "$PWD":/app jekyll /bin/bash -c "cd /app && bundle && bundle exec jekyll build"
+git push origin main
 ```
 
-The build artifact will be available at `./_site`.
-
-## CI/CD
-
-This repository automatically pushes the build artifacts to a separate branch (`public`) through GitHub Actions. Details available at `.github/workflows/build-deploy.yaml`.
+GitHub Actions builds and deploys to the `public` branch.
