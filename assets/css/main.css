@@ -182,9 +182,9 @@ ul, ol {
                 mask-size: 100% 100%;
             }
 
-            .twitter {
-                -webkit-mask-image: url(/assets/icons/twitter.svg);
-                mask-image: url(/assets/icons/twitter.svg);
+            .x {
+                -webkit-mask-image: url(/assets/icons/x.svg);
+                mask-image: url(/assets/icons/x.svg);
             }
 
             .github {
