@@ -12,6 +12,7 @@
         <!-- External Links -->
         <ul>
             <li class="external-link"><a href="https://x.com/stuart_sul" target="_blank" aria-label="X"><span class="icon x"></span></a></li>
+            <li class="external-link"><a href="https://scholar.google.com/citations?user=F5WuVYwAAAAJ" target="_blank" aria-label="Google Scholar"><span class="icon scholar"></span></a></li>
             <li class="external-link"><a href="https://github.com/stuartsul" target="_blank" aria-label="GitHub"><span class="icon github"></span></a></li>
             <li class="external-link"><a href="https://www.linkedin.com/in/stuartsul" target="_blank" aria-label="LinkedIn"><span class="icon linkedin"></span></a></li>
         </ul>
